@@ -1,0 +1,291 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doce Encanto | Confeitaria</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#inicio">Doce Encanto<span>Doçaria & Confeitaria</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio" data-page="inicio" class="active">Início</a>
+      <a href="#bolos" data-page="bolos">Bolos</a>
+      <a href="#doces" data-page="doces">Doces</a>
+      <a href="#sobremesas" data-page="sobremesas">Sobremesas</a>
+      <a href="#ofertas" data-page="ofertas">Ofertas</a>
+      <a href="#contato" data-page="contato">Contato</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-light" id="accountBtn">Minha conta</button>
+      <button class="btn" id="cartBtn">Sacola <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="page active" id="page-inicio">
+  <div class="hero">
+    <div class="wrap hero-content">
+      <span class="eyebrow">Feito com carinho, para momentos especiais</span>
+      <h1>Transformando momentos<br><em>em doces memórias!</em></h1>
+      <p>Bolos, doces e sobremesas artesanais preparados com ingredientes selecionados e muito amor.</p>
+      <div class="row">
+        <a class="btn" href="#bolos" data-page="bolos">Conheça nossos produtos →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap home-features">
+    <div class="feature"><b>♡</b><strong>Feito com amor</strong><span>Produção artesanal</span></div>
+    <div class="feature"><b>✿</b><strong>Qualidade garantida</strong><span>Ingredientes selecionados</span></div>
+    <div class="feature"><b>♧</b><strong>Encomendas</strong><span>Para seus momentos especiais</span></div>
+  </div>
+
+  <section class="home-contact wrap">
+    <div>
+      <span class="eyebrow">Estamos aqui para você</span>
+      <h2>Vamos adoçar seu dia?</h2>
+      <p>Fale com a nossa equipe para tirar dúvidas, consultar disponibilidade ou fazer uma encomenda personalizada.</p>
+      <div class="row">
+        <a class="btn" id="contactHome" href="#" target="_blank" rel="noopener">Entre em contato conosco</a>
+        <a class="btn btn-outline" id="instagramHome" href="#" target="_blank" rel="noopener">Nosso Instagram ↗</a>
+      </div>
+    </div>
+    <div class="contact-art">🍰<span>feito com carinho</span></div>
+  </section>
+</section>
+
+<section class="page wrap inner-page" id="page-bolos">
+  <div class="page-heading">
+    <span class="eyebrow">Nossas criações</span>
+    <h1>Bolos</h1>
+    <p>Bolos artesanais para celebrar cada ocasião.</p>
+  </div>
+  <div class="product-grid" id="bolosList"></div>
+</section>
+
+<section class="page wrap inner-page" id="page-doces">
+  <div class="page-heading">
+    <span class="eyebrow">Pequenos encantos</span>
+    <h1>Doces</h1>
+    <p>Docinhos tradicionais e especiais.</p>
+  </div>
+  <div class="product-grid" id="docesList"></div>
+</section>
+
+<section class="page wrap inner-page" id="page-sobremesas">
+  <div class="page-heading">
+    <span class="eyebrow">Um carinho em cada colherada</span>
+    <h1>Sobremesas</h1>
+    <p>Delícias para finalizar o dia com sabor.</p>
+  </div>
+  <div class="product-grid" id="sobremesasList"></div>
+</section>
+
+<section class="page wrap inner-page" id="page-ofertas">
+  <div class="page-heading">
+    <span class="eyebrow">Aproveite</span>
+    <h1>Ofertas especiais</h1>
+    <p>Produtos selecionados com condições especiais.</p>
+  </div>
+  <div class="product-grid" id="ofertasList"></div>
+</section>
+
+<section class="page wrap inner-page" id="page-contato">
+  <div class="page-heading">
+    <span class="eyebrow">Fale com a gente</span>
+    <h1>Contato</h1>
+    <p>Estamos prontos para atender você.</p>
+  </div>
+  <div class="contact-cards">
+    <a class="contact-card" id="contactPage" href="#" target="_blank" rel="noopener">
+      <b>WhatsApp</b>
+      <span>Converse com nossa equipe →</span>
+    </a>
+    <a class="contact-card" id="instagramPage" href="#" target="_blank" rel="noopener">
+      <b>Instagram</b>
+      <span>Acompanhe novidades e encomendas →</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo">Doce Encanto<span>Doçaria & Confeitaria</span></div>
+    <p>© 2026 Doce Encanto. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<dialog id="accountDialog" class="dialog account-dialog">
+
+  <div class="dialog-head">
+    <div>
+      <span class="eyebrow">Área do cliente</span>
+      <h2 id="accountTitle">Acesse sua conta</h2>
+    </div>
+    <button class="x" data-close="accountDialog" aria-label="Fechar">×</button>
+  </div>
+
+  <div id="accountLogged" class="account-logged" hidden>
+    <p id="accountWelcome"></p>
+    <p class="muted">Sua conta está conectada.</p>
+    <button class="btn btn-outline" id="logoutBtn" type="button">Sair da conta</button>
+  </div>
+
+  <div id="accountAuth">
+
+    <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+      <button type="button" class="auth-tab active" data-auth-mode="login">Entrar</button>
+      <button type="button" class="auth-tab" data-auth-mode="register">Criar conta</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <p class="muted">Entre com seu nome de usuário ou e-mail.</p>
+
+      <label>
+        Nome de usuário ou e-mail
+        <input name="identifier" autocomplete="username" required>
+      </label>
+
+      <label>
+        Senha
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button class="btn" type="submit">Entrar</button>
+      <p id="loginMsg" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <form id="registerForm" class="auth-form" hidden>
+      <p class="muted">Crie sua conta para facilitar suas próximas encomendas.</p>
+
+      <label>
+        Nome completo
+        <input name="name" autocomplete="name" maxlength="120" required>
+      </label>
+
+      <label>
+        Nome de usuário
+        <input
+          name="username"
+          autocomplete="username"
+          minlength="3"
+          maxlength="32"
+          pattern="[a-z0-9._\-]{3,32}"
+          title="Use de 3 a 32 caracteres: letras minúsculas, números, ponto, hífen ou sublinhado. Espaços não são permitidos."
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+        <small>Use de 3 a 32 caracteres, sem espaços. Exemplo: site_teste.</small>
+      </label>
+
+      <label>
+        E-mail
+        <input name="email" type="email" autocomplete="email" maxlength="160" required>
+      </label>
+
+      <label>
+        Telefone / WhatsApp
+        <input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000" required>
+      </label>
+
+      <div class="form-section-title">
+        Endereço para entrega
+        <span>(opcional — você pode preencher depois)</span>
+      </div>
+
+      <label>
+        CEP
+        <input name="zipCode" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000">
+      </label>
+
+      <label>
+        Rua / Avenida
+        <input name="street" autocomplete="street-address" maxlength="160">
+      </label>
+
+      <div class="form-two-cols">
+        <label>
+          Número
+          <input name="number" maxlength="20">
+        </label>
+        <label>
+          Complemento
+          <input name="complement" maxlength="100">
+        </label>
+      </div>
+
+      <label>
+        Bairro
+        <input name="neighborhood" autocomplete="address-level3" maxlength="100">
+      </label>
+
+      <div class="form-two-cols">
+        <label>
+          Cidade
+          <input name="city" autocomplete="address-level2" maxlength="100">
+        </label>
+        <label>
+          Estado (UF)
+          <input name="state" autocomplete="address-level1" maxlength="2" placeholder="PR">
+        </label>
+      </div>
+
+      <label>
+        Senha
+        <input name="password" type="password" autocomplete="new-password" minlength="10" required>
+        <small>Use no mínimo 10 caracteres.</small>
+      </label>
+
+      <label>
+        Confirmar senha
+        <input name="passwordConfirm" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+
+      <label class="consent-label">
+        <input name="data_consent" type="checkbox" value="true" required>
+        <span>Concordo com o uso dos meus dados para cadastro, atendimento e gestão dos meus pedidos, conforme a política de privacidade da loja.</span>
+      </label>
+
+      <button class="btn" type="submit">Criar minha conta</button>
+      <p id="registerMsg" class="form-message" aria-live="polite"></p>
+    </form>
+
+  </div>
+
+  <p class="account-footnote">Nunca compartilhe sua senha. A Doce Encanto não solicita sua senha por WhatsApp.</p>
+
+</dialog>
+
+<dialog id="cartDialog" class="dialog">
+  <div class="dialog-head">
+    <h2>Sua sacola</h2>
+    <button class="x" data-close="cartDialog">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    <b>Total</b>
+    <strong id="cartTotal">R$ 0,00</strong>
+  </div>
+
+  <p class="notice">O pedido será enviado para confirmação. A integração de pagamento PIX será ativada após configurarmos a API e a chave da confeitaria.</p>
+
+  <button class="btn" id="checkoutBtn">Enviar pedido pelo WhatsApp</button>
+  <p id="checkoutMsg" class="muted"></p>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
